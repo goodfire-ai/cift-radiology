@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cift"
+version = "0.3.0"
+description = "Concept-invariant fine-tuning across radiology image encoders and vision-language models."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "torch"]
+
+[project.optional-dependencies]
+attribution = ["scipy", "pillow", "matplotlib"]
+examples = ["transformers"]
+dev = ["pytest>=8", "scipy"]
+
+[tool.setuptools.packages.find]
+include = ["cift*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: trains models end-to-end; tens of seconds on CPU"]
